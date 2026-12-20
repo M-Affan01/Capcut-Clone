@@ -1,4 +1,4 @@
-# Backend dependencies (also installed by Vercel through the root requirements.txt)
+# Backend dependencies (Vercel installs these for the "backend" service)
 fastapi==0.168.3
 uvicorn==0.58.0
 python-multipart==0.0.37

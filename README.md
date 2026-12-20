@@ -22,9 +22,17 @@ afterwards (check with `ffmpeg -version`). Keep `--reload-dir app`: watching the
 
 ## Deploy on Vercel (frontend + backend together)
 
-Import the GitHub repo in Vercel and press **Deploy**. No settings or environment variables are needed:
-`vercel.json` builds `frontend/` as the website and runs the FastAPI backend as a Python function under `/api`
-(`api/index.py`). The frontend calls `/api` automatically in production.
+Import the GitHub repo in Vercel and press **Deploy**. No settings or environment variables are needed.
+`vercel.json` uses [Vercel Services](https://vercel.com/docs/services): one project, one domain, two services:
+
+| Service | Folder | Public path |
+|---|---|---|
+| `frontend` | `frontend/` (Vite) | `/` (everything else) |
+| `backend` | `backend/` (FastAPI, `main:app`) | `/api/*` |
+
+Vercel passes the full path (`/api/upload`) to the backend, so on Vercel (`VERCEL` env var set) `main.py` mounts the
+routes under `/api`; locally they stay at the root. The frontend calls `/api` in production and
+`http://127.0.0.1:8000` in dev. No service bindings: only the browser calls the backend, never another server.
 
 How it fits Vercel's limits:
 
@@ -66,11 +74,9 @@ Text layers are drawn by `text_service.py` (Pillow) with the same sizes as the p
 
 ```
 capcut reference/
-├── vercel.json                    # Vercel: build frontend, run backend under /api
-├── requirements.txt               # Vercel: points to backend/requirements.txt
-├── api/index.py                   # Vercel: entry point that mounts the backend at /api
+├── vercel.json                    # Vercel Services: frontend at /, backend at /api
 ├── backend/
-│   ├── main.py                    # starts the app, adds routes and static folders
+│   ├── main.py                    # starts the app and adds the routes (under /api on Vercel)
 │   ├── requirements.txt
 │   ├── fonts/                     # free fonts for text in exports
 │   ├── app/

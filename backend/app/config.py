@@ -4,6 +4,8 @@ import shutil
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # backend/
 ON_VERCEL = bool(os.environ.get("VERCEL"))
+# On Vercel the backend service gets the full public path (/api/upload), so its routes live under /api
+API_PREFIX = "/api" if ON_VERCEL else ""
 # Vercel's disk is read-only except /tmp (and /tmp is wiped when the server instance is recycled)
 STORAGE_DIR = "/tmp/clipcraft" if ON_VERCEL else os.path.join(BASE_DIR, "storage")
 UPLOAD_DIR = os.path.join(STORAGE_DIR, "uploads")  # files users upload
