@@ -48,8 +48,8 @@ for controller in (
 ):
     api.include_router(controller.router)
 
+# `app` must be assigned at the top level: Vercel finds the entrypoint by reading this file
+app = api
 if API_PREFIX:
     app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
     app.mount(API_PREFIX, api)
-else:
-    app = api
